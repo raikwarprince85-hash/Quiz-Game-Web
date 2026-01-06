@@ -1,0 +1,243 @@
+:root{
+  --bg-1: #0f0b12;
+  --bg-2: #07060a;
+
+  --card: rgba(255,255,255,0.04);
+  --glass: rgba(255,255,255,0.06);
+
+  /* 🔥 Pink / Red Neon Theme */
+  --accent: #ff2d75;
+  --accent-2: #ff0055;
+
+  --muted: #b7aebb;
+  --success: #28a745;
+  --danger: #dc3545;
+
+  --glass-border: rgba(255,255,255,0.08);
+  --glass-shadow: 0 10px 35px rgba(0,0,0,0.75);
+
+  --radius: 14px;
+  --transition: 240ms cubic-bezier(.2,.9,.2,1);
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:'Poppins',system-ui,-apple-system,"Segoe UI",Roboto,Arial;
+}
+
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(1200px 600px at 15% 10%, rgba(255,45,117,0.10), transparent 8%),
+    radial-gradient(900px 400px at 85% 90%, rgba(255,0,85,0.08), transparent 6%),
+    linear-gradient(180deg,var(--bg-1),var(--bg-2));
+  color:#f2e9ee;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:48px 20px;
+}
+
+/* Glass Card */
+.container{
+  width:100%;
+  max-width:720px;
+  background:linear-gradient(180deg, rgba(25,10,20,0.9), rgba(10,5,10,0.95));
+  border-radius:var(--radius);
+  padding:28px;
+  box-shadow:var(--glass-shadow);
+  border:1px solid var(--glass-border);
+  backdrop-filter: blur(12px) saturate(120%);
+  position:relative;
+  overflow:hidden;
+  animation:popIn .4s var(--transition);
+}
+
+/* Neon Border Glow */
+.container::before{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  background:linear-gradient(90deg, transparent, rgba(255,45,117,0.25), transparent);
+  pointer-events:none;
+  mix-blend-mode:overlay;
+}
+
+/* Headings */
+h1{
+  text-align:center;
+  color:var(--accent);
+  font-weight:700;
+  margin-bottom:14px;
+  text-shadow:
+    0 0 12px rgba(255,45,117,0.7),
+    0 0 30px rgba(255,0,85,0.4);
+}
+
+h2{
+  text-align:center;
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:22px;
+}
+
+/* Labels */
+label{
+  display:block;
+  margin:10px 0 6px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* Inputs & Select */
+select,
+input[type="number"],
+input[type="text"]{
+  width:100%;
+  padding:12px 14px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.06);
+  background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.25));
+  color:#fff;
+  outline:none;
+  box-shadow:inset 0 -6px 18px rgba(0,0,0,0.45);
+  transition:box-shadow var(--transition), transform var(--transition);
+}
+
+select:focus,
+input:focus{
+  box-shadow:0 6px 30px rgba(255,45,117,0.25);
+  transform:translateY(-2px);
+}
+
+/* Button */
+button{
+  display:inline-block;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  color:#fff;
+  padding:12px 18px;
+  border-radius:10px;
+  border:none;
+  font-weight:600;
+  cursor:pointer;
+  margin-top:14px;
+  box-shadow:
+    0 10px 35px rgba(255,45,117,0.35),
+    0 2px 8px rgba(0,0,0,0.5);
+  transition:transform var(--transition), box-shadow var(--transition);
+}
+
+button:hover{
+  transform:translateY(-4px);
+  box-shadow:0 20px 55px rgba(255,45,117,0.45);
+}
+
+button:active{
+  transform:translateY(-1px);
+}
+
+/* Question */
+.question-number{
+  margin-bottom:10px;
+  font-weight:700;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.question-text{
+  font-size:18px;
+  margin-bottom:18px;
+  line-height:1.5;
+}
+
+/* Options */
+.options{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.option-btn{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px;
+  border-radius:12px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.35));
+  border:1px solid rgba(255,255,255,0.05);
+  color:#fff;
+  cursor:pointer;
+  font-weight:600;
+  text-align:left;
+  box-shadow:0 8px 25px rgba(0,0,0,0.6);
+  transition:transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.option-btn:hover{
+  transform:translateY(-6px);
+  box-shadow:0 22px 55px rgba(0,0,0,0.75);
+}
+
+/* Correct & Wrong */
+.option-btn.correct{
+  background:linear-gradient(90deg, rgba(40,167,69,0.2), rgba(40,167,69,0.1));
+  border-color: rgba(40,167,69,0.5);
+  color:#eaffef;
+}
+
+.option-btn.incorrect{
+  background:linear-gradient(90deg, rgba(220,53,69,0.2), rgba(220,53,69,0.1));
+  border-color: rgba(220,53,69,0.5);
+  color:#fff0f0;
+}
+
+/* Result */
+#result-container p{
+  font-size:20px;
+  text-align:center;
+  margin-top:18px;
+  color:var(--muted);
+}
+
+/* Utilities */
+.row{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.center{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* Responsive */
+@media (max-width:520px){
+  .container{
+    padding:20px;
+  }
+  h1{
+    font-size:20px;
+  }
+  .question-text{
+    font-size:16px;
+  }
+  button{
+    width:100%;
+  }
+}
+
+/* Animations */
+@keyframes popIn{
+  from{
+    opacity:0;
+    transform:translateY(10px) scale(.98);
+  }
+  to{
+    opacity:1;
+    transform:none;
+  }
+}
